@@ -18,15 +18,13 @@ jobs:
           msystem: UCRT64
           update: true
           install: >-
-            git python base-devel
+            git python base-devel dos2unix
 
       - name: Build and install package
         shell: msys2 {0}
         run: |
           set -euxo pipefail
           dos2unix PKGBUILD
-          dos2unix 001-no-static-linking.patch
-          dos2unix 002-fix-sqlite3-dependency-name.patch
           MINGW_ARCH=ucrt64 makepkg-mingw -sif --noconfirm --noprogressbar --skippgpcheck
 
       - name: Debug and verify installation
@@ -62,4 +60,10 @@ jobs:
           echo "============================================"
           arturo -v
           echo ""
-          
+
+          echo "============================================"
+          echo "RUN A SCRIPT"
+          echo "============================================"
+          echo 'print 2 ^ 100' > test.art
+          arturo test.art | tr -d '\r' | grep -qx 1267650600228229401496703205376
+          ldd "$(which arturo)"
