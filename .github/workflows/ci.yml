@@ -64,6 +64,7 @@ jobs:
           echo "============================================"
           echo "RUN A SCRIPT"
           echo "============================================"
-          echo 'print 2 ^ 100' > test.art
-          arturo test.art | tr -d '\r' | grep -qx 1267650600228229401496703205376
+          printf 'print 2 ^ 100\nprint replace "a1b2" {/\\d/} "-"\n' > test.art
+          arturo test.art | tr -d '\r' > out.txt; cat out.txt
+          [ "$(tr '\n' ' ' < out.txt)" = "1267650600228229401496703205376 a-b- " ]
           ldd "$(which arturo)"
