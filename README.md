@@ -52,8 +52,7 @@ $ makepkg -si
 This will:
 
 - Install dependencies from MSYS2's repository.
-- Compile Nim 2.2.6 from source for build-only.
-- Compile Arturo 0.10.0 (Arizona Bark) from source along with its dependencies.
+- Compile Arturo 0.11.0 from source.
 - Install the `mingw-w64-ucrt-x86_64-arturo` package system-wide.
 
 ## What you need to know
