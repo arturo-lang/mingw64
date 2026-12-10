@@ -3,47 +3,27 @@
 _realname=arturo
 pkgbase=mingw-w64-${_realname}
 pkgname=${MINGW_PACKAGE_PREFIX}-${_realname}
-pkgver=0.10.0
-pkgrel=3
+pkgver=0.11.0
+pkgrel=1
 pkgdesc="Simple, expressive & portable programming language for efficient scripting. (mingw-w64)"
 arch=('any')
 mingw_arch=('ucrt64')
 url="https://arturo-lang.io/"
 msys2_repository_url="https://github.com/arturo-lang/arturo"
 license=("spdx:MIT")
+# everything else (big numbers, TLS, SQLite) is compiled in; so is PCRE,
+# but MSYS2's Nim has its own name for it & always looks for the DLL
 depends=(
   "${MINGW_PACKAGE_PREFIX}-cc-libs"
-  "${MINGW_PACKAGE_PREFIX}-gmp"
-  "${MINGW_PACKAGE_PREFIX}-libwinpthread"
-  "${MINGW_PACKAGE_PREFIX}-mpfr"
-  "${MINGW_PACKAGE_PREFIX}-openssl"
   "${MINGW_PACKAGE_PREFIX}-pcre"
-  "${MINGW_PACKAGE_PREFIX}-sqlite3"
-  "${MINGW_PACKAGE_PREFIX}-webview"
 )
 makedepends=(
   "${MINGW_PACKAGE_PREFIX}-cc"
   "${MINGW_PACKAGE_PREFIX}-nim"
-  "${MINGW_PACKAGE_PREFIX}-pkgconf"
 )
 
-source=(
-  "https://github.com/arturo-lang/arturo/archive/v${pkgver}/${_realname}-${pkgver}.tar.gz"
-  "001-no-static-linking.patch"
-  "002-fix-sqlite3-dependency-name.patch"
-)
-
-sha256sums=(
-  '408646496895753608ad9dc6ddfbfa25921c03c4c7356f2832a9a63f4a7dc351'
-  '51af1d69911ff49af86e97f578aa4f1a651f04c359623f71c07b8387f70ed515'
-  '3c82b594998c4eed8614bdb7b45bb2eb3ee07a92b6e38d4695b36b59298ebd04'
-)
-
-prepare() {
-  cd ${_realname}-${pkgver}
-  patch -p1 -i "${srcdir}"/001-no-static-linking.patch
-  patch -p1 -i "${srcdir}"/002-fix-sqlite3-dependency-name.patch
-}
+source=("https://github.com/arturo-lang/arturo/archive/v${pkgver}/${_realname}-${pkgver}.tar.gz")
+sha256sums=('TODO')
 
 build() {
   declare -a extra_config
@@ -54,8 +34,7 @@ build() {
   fi
 
   cd "${srcdir}/${_realname}-${pkgver}"
-  # Using dev flag to build webview DLLs
-  nim build.nims "${extra_config[@]}" -l --dev
+  nim build.nims "${extra_config[@]}" --log
 }
 
 package() {
