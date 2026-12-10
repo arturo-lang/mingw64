@@ -11,8 +11,12 @@ mingw_arch=('ucrt64')
 url="https://arturo-lang.io/"
 msys2_repository_url="https://github.com/arturo-lang/arturo"
 license=("spdx:MIT")
-# everything else (big numbers, TLS, regexes, SQLite) is compiled in
-depends=("${MINGW_PACKAGE_PREFIX}-cc-libs")
+# everything else (big numbers, TLS, SQLite) is compiled in; so is PCRE,
+# but MSYS2's Nim has its own name for it & always looks for the DLL
+depends=(
+  "${MINGW_PACKAGE_PREFIX}-cc-libs"
+  "${MINGW_PACKAGE_PREFIX}-pcre"
+)
 makedepends=(
   "${MINGW_PACKAGE_PREFIX}-cc"
   "${MINGW_PACKAGE_PREFIX}-nim"
